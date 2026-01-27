@@ -3,26 +3,9 @@ import sqlite3
 import pandas as pd
 from datetime import date
 
-st.set_page_config(page_title="麻雀成績管理", layout="wide")
+st.set_page_config(page_title="ボードゲーム成績管理", layout="wide")
 
-# =====================
-# パスワード認証
-# =====================
-PASSWORD = "0924"
-
-if "authenticated" not in st.session_state:
-    st.session_state.authenticated = False
-
-if not st.session_state.authenticated:
-    st.title("🔒 麻雀成績管理")
-    pwd = st.text_input("パスワードを入力してください", type="password")
-    if st.button("ログイン"):
-        if pwd == PASSWORD:
-            st.session_state.authenticated = True
-            st.rerun()
-        else:
-            st.error("パスワードが違います")
-    st.stop()
+st.title("🎲 ボードゲーム成績管理")
 
 # =====================
 # DB 初期化
